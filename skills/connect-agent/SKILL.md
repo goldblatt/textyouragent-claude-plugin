@@ -16,8 +16,9 @@ API base: `https://textyouragent.dev/v1`. Full request and response details are 
 Ask only for what you don't already have.
 
 - **A setup key** (`arrow_setup_…`) is the usual way. The user gets one at https://textyouragent.dev/new: name the line, pick a number, choose **Let your agent set it up**, then **Claude Code**, and copy the prompt. If they paste the whole prompt, follow it: it names the line, keyword and number. A setup key works for 60 minutes, only sets up that one line, and only calls `GET` and `POST /v1/setup`.
+- **The Text Your Agent tools** (from the plugin's connection, the same server the ChatGPT app uses): if `create_line` and `test_line` are available, you can create a free line and test it without any key. Use `get_webhook_contract` for the contract and the line's webhook secret instead of step 2. Confirm the name and keyword with the user before `create_line`.
 - **An account API key** (`arrow_live_…`) lets you create a new line yourself with `POST /v1/lines`. Never ask the user to paste a full API key into the chat. Ask them to make one under **Account → API keys** at https://textyouragent.dev/account and set it in their shell as `TEXTYOURAGENT_API_KEY`, then use `$TEXTYOURAGENT_API_KEY` in commands without printing it.
-- **Neither**: send the user to https://textyouragent.dev/new as above. It takes about a minute and the free line needs no card.
+- **None of these**: send the user to https://textyouragent.dev/new as above. It takes about a minute and the free line needs no card.
 
 Treat a setup key as a secret too: never put it in code, a file you commit, or a log.
 

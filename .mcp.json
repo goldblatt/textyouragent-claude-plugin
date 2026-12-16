@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "text-your-agent": {
+      "type": "http",
+      "url": "https://textyouragent.dev/mcp"
+    }
+  }
+}

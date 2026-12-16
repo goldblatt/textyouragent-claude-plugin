@@ -5,9 +5,15 @@ description: Check on and manage Text Your Agent lines (textyouragent.dev) with 
 
 # Manage Text Your Agent lines
 
-Use the REST API at `https://textyouragent.dev/v1` with the user's account key.
+## Use the Text Your Agent tools first
 
-## The key
+The plugin connects Claude to Text Your Agent's MCP server, the same one the ChatGPT app uses. When its tools are available (`list_lines`, `get_line`, `update_line`, `test_line`, `list_conversations`, `get_webhook_contract`, `create_line`), use them: they need no API key, because the user signed in when they connected. If a tool says the user isn't connected, ask them to connect Text Your Agent (under **Connectors** in Claude, or `/mcp` in Claude Code) and try again.
+
+The tools can't send texts, delete lines, read stats or logs, or change texter messages. For those, use the REST API below.
+
+## The REST API and its key
+
+The API is at `https://textyouragent.dev/v1`.
 
 Use `$TEXTYOURAGENT_API_KEY` from the user's shell. If it's not set, ask the user to create a key under **Account → API keys** at https://textyouragent.dev/account and run `export TEXTYOURAGENT_API_KEY=…` themselves. Never ask them to paste it into the chat, and never print it, echo it or write it to a file.
 

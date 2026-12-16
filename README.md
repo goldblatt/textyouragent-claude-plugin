@@ -18,13 +18,13 @@ Commands:
 - `/text-your-agent:connect`: build, deploy and connect an endpoint for this project.
 - `/text-your-agent:status`: a summary of your lines and anything that needs attention.
 
-To manage existing lines, create an API key under **Account → API keys** and set it in your shell as `TEXTYOURAGENT_API_KEY`. Claude never asks you to paste keys into the chat.
+The plugin connects Claude to Text Your Agent's server at `https://textyouragent.dev/mcp`, the same one the ChatGPT app uses. Sign in once when Claude asks, and Claude can list, create, test and update your lines and read recent texts. Sending texts, deleting lines, stats and logs use the REST API: create an API key under **Account → API keys** and set it in your shell as `TEXTYOURAGENT_API_KEY`. Claude never asks you to paste keys into the chat.
 
 Claude asks before anything that changes a live line or texts a real person: pausing, reconnecting, editing messages, replying, scheduled sends and deletes.
 
 ## Data
 
-The plugin contains instructions only: no hooks, no servers and no code that runs on its own. Claude sends requests only to `textyouragent.dev`, using your setup key or API key, and only when you ask for something that needs them. Reading conversations returns what texters sent your line; Claude shows message text only when you ask to see it. The endpoint Claude builds is deployed to your own hosting account and receives each text Text Your Agent forwards. The plugin itself stores nothing.
+The plugin contains instructions and a connection to Text Your Agent's own MCP server at `textyouragent.dev/mcp`: no hooks, no local servers and no code that runs on its own. Claude sends requests only to `textyouragent.dev`, through that connection (after you sign in and click Allow) or with your setup key or API key, and only when you ask for something that needs them. Connecting adds a key named after the app under **Account → API keys**; revoke it there to disconnect. Reading conversations returns what texters sent your line; Claude shows message text only when you ask to see it. The endpoint Claude builds is deployed to your own hosting account and receives each text Text Your Agent forwards. The plugin itself stores nothing.
 
 Text Your Agent's [terms](https://textyouragent.dev/terms) and [privacy policy](https://textyouragent.dev/privacy) cover the service.
 
