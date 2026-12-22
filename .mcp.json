@@ -2,7 +2,7 @@
   "mcpServers": {
     "text-your-agent": {
       "type": "http",
-      "url": "https://textyouragent.dev/mcp"
+      "url": "https://www.textyouragent.dev/mcp"
     }
   }
 }
