@@ -48,7 +48,7 @@ If the endpoint calls a model API, keep that key as a secret of the user's deplo
 
 ## 4. Deploy, then connect
 
-Deploy to the user's hosting account and get the real deployed URL. Never invent, guess or use a placeholder URL; if you don't know it, ask. Preview URLs that sleep or need a login won't work. For a quick local test you can use a tunnel (`npx cloudflared tunnel --url http://localhost:PORT`), but tell the user its URL changes on restart.
+Deploy to the user's hosting account and get the real deployed URL. Never invent, guess or use a placeholder URL; if you don't know it, ask. Preview URLs that sleep or need a login won't work. Don't use a local tunnel: its URL changes on restart and the line would stop working.
 
 With a setup key:
 
