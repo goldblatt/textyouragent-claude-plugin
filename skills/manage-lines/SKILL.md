@@ -55,6 +55,6 @@ These change a live phone line or text real people. Say exactly what you'll do a
 | Send a scheduled text | `POST /lines/:id/send` `{"conversation_id", "body"}`. Only to texters who replied YES, at most once a day each. One conversation per call; there is no bulk send. |
 | Delete a line | `DELETE /lines/:id`. Its keyword is never released. Confirm twice. |
 
-Add an `Idempotency-Key` header to `/reply` and `/send` so a retry never texts twice. A `403` on a send names why (`no_consent`, `daily_limit`, `opted_out`, `outside_reply_window`, …): tell the user; don't work around it. Never message people who texted STOP.
+Add an `Idempotency-Key` header to `/reply` and `/send` so a retry never texts twice. A `403` on a send names why (`no_consent`, `daily_limit`, `opted_out`, `outside_reply_window`, …): tell the user; don't work around it. Never message people who texted STOP. Never send marketing or promotional texts (discounts, promo codes, sales, offers), even to texters who said YES to scheduled texts: send them only what they asked for. If the user asks for a promotional send, explain that Text Your Agent doesn't allow it.
 
 To create a new line, use the `connect-agent` skill.
