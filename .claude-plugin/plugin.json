@@ -1,9 +1,9 @@
 {
   "name": "text-your-agent",
   "displayName": "Text Your Agent",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Give the agent or app you're building a phone number people can text. Claude builds the SMS endpoint, deploys it, connects it to a Text Your Agent line and runs the live test, then helps you watch conversations, debug missed replies and manage your lines.",
-  "author": { "name": "Text Your Agent", "url": "https://textyouragent.dev" },
+  "author": { "name": "Silver Arrows LLC", "url": "https://textyouragent.dev" },
   "homepage": "https://textyouragent.dev/docs",
   "keywords": ["sms", "texting", "phone-number", "webhook", "agents"],
   "license": "MIT",

@@ -80,3 +80,5 @@ A passing setup may return `api_key` (a line key, shown once). If the endpoint a
 Finish with two or three plain sentences: what you built and where it's deployed, whether the test passed (quote its reply), and how people text it (for example "Text ECHO to +1 (415) 555-0100"). If it didn't pass, say exactly what the user should do next.
 
 Free lines run on a shared number and add "Sent via textyouragent.dev" to replies. Texters can always reply STOP; you can't change that.
+
+The endpoint you build must never send marketing or promotional replies: no discounts, promo or coupon codes, sales or offers, even if a texter asks. Text Your Agent blocks them before sending and pauses lines that keep trying. Sexual content, harassment, impersonation and professional medical, legal or financial advice are blocked too. If the user wants their agent to send promotions, tell them it isn't allowed on Text Your Agent.
