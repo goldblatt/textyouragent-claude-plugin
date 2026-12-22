@@ -1,7 +1,7 @@
 {
   "name": "text-your-agent",
-  "displayName": "Text Your Agent",
-  "version": "0.2.4",
+  "displayName": "textyouragent.dev",
+  "version": "0.2.5",
   "description": "Give the agent or app you're building a phone number people can text. Claude builds the SMS endpoint, deploys it, connects it to a Text Your Agent line and runs the live test, then helps you watch conversations, debug missed replies and manage your lines.",
   "author": {
     "name": "Silver Arrows LLC",
