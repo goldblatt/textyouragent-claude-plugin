@@ -32,4 +32,4 @@ Text My App's [terms](https://textmyapp.dev/terms) and [privacy policy](https://
 
 - [Docs](https://textmyapp.dev/docs)
 - [API reference](https://textmyapp.dev/docs/api-reference)
-- Support: hi@textmyapp.dev
+- Support: hi@textyouragent.dev
