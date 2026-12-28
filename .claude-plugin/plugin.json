@@ -1,15 +1,15 @@
 {
   "name": "text-your-agent",
-  "displayName": "textyouragent.dev",
-  "version": "0.2.5",
-  "description": "Give the agent or app you're building a phone number people can text. Claude builds the SMS endpoint, deploys it, connects it to a Text Your Agent line and runs the live test, then helps you watch conversations, debug missed replies and manage your lines.",
+  "displayName": "textmyapp.dev",
+  "version": "0.3.0",
+  "description": "Give the agent or app you're building a phone number people can text. Claude builds the SMS endpoint, deploys it, connects it to a Text My App line and runs the live test, then helps you watch conversations, debug missed replies and manage your lines.",
   "author": {
     "name": "Silver Arrows LLC",
-    "url": "https://textyouragent.dev"
+    "url": "https://textmyapp.dev"
   },
-  "homepage": "https://textyouragent.dev/docs",
+  "homepage": "https://textmyapp.dev/docs",
   "repository": "https://github.com/goldblatt/textyouragent-claude-plugin",
-  "supportUrl": "https://www.textyouragent.dev/SUPPORT",
+  "supportUrl": "https://www.textmyapp.dev/SUPPORT",
   "keywords": [
     "sms",
     "texting",
@@ -19,5 +19,5 @@
   ],
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://textyouragent.dev/privacy"
+  "privacyPolicyUrl": "https://textmyapp.dev/privacy"
 }

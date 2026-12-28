@@ -1,6 +1,6 @@
 # The endpoint contract
 
-## What Text Your Agent sends
+## What Text My App sends
 
 One `POST` per text, JSON, 10 second timeout:
 
@@ -35,7 +35,7 @@ Webhooks are not retried. Markdown is stripped; replies over 320 characters are 
 ## Answering later
 
 ```bash
-curl -s -X POST "https://textyouragent.dev/v1/lines/$LINE_ID/reply" \
+curl -s -X POST "https://textmyapp.dev/v1/lines/$LINE_ID/reply" \
   -H "Authorization: Bearer $ARROW_API_KEY" -H "Content-Type: application/json" \
   -H "Idempotency-Key: <a unique id for this answer>" \
   -d '{"conversation_id": "conv_…", "in_reply_to": "msg_…", "body": "Sure, we open at 9."}'
