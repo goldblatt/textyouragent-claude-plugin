@@ -1,6 +1,6 @@
 # The endpoint contract
 
-## What Text My App sends
+## What textmyapp.dev sends
 
 One `POST` per text, JSON, 10 second timeout:
 
