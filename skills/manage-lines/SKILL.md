@@ -1,13 +1,13 @@
 ---
 name: manage-lines
-description: Check on and manage Text My App lines (textmyapp.dev) with the user's API key. Use when the user asks how their texting line, SMS bot or phone number is doing, why it didn't reply, what people texted it, or wants to pause, resume, rename, reconnect or change the messages of a line, or to reply to or send a scheduled text to a texter.
+description: Check on and manage textmyapp.dev lines (textmyapp.dev) with the user's API key. Use when the user asks how their texting line, SMS bot or phone number is doing, why it didn't reply, what people texted it, or wants to pause, resume, rename, reconnect or change the messages of a line, or to reply to or send a scheduled text to a texter.
 ---
 
-# Manage Text My App lines
+# Manage textmyapp.dev lines
 
-## Use the Text My App tools first
+## Use the textmyapp.dev tools first
 
-The plugin connects Claude to Text My App's MCP server, the same one the ChatGPT app uses. When its tools are available (`list_lines`, `get_line`, `update_line`, `test_line`, `list_conversations`, `get_webhook_contract`, `create_line`), use them: they need no API key, because the user signed in when they connected. If a tool says the user isn't connected, ask them to connect Text My App (under **Connectors** in Claude, or `/mcp` in Claude Code) and try again.
+The plugin connects Claude to textmyapp.dev's MCP server, the same one the ChatGPT app uses. When its tools are available (`list_lines`, `get_line`, `update_line`, `test_line`, `list_conversations`, `get_webhook_contract`, `create_line`), use them: they need no API key, because the user signed in when they connected. If a tool says the user isn't connected, ask them to connect textmyapp.dev (under **Connectors** in Claude, or `/mcp` in Claude Code) and try again.
 
 The tools can't send texts, delete lines, read stats or logs, or change texter messages. For those, use the REST API below.
 
@@ -55,6 +55,6 @@ These change a live phone line or text real people. Say exactly what you'll do a
 | Send a scheduled text | `POST /lines/:id/send` `{"conversation_id", "body"}`. Only to texters who replied YES, at most once a day each. One conversation per call; there is no bulk send. |
 | Delete a line | `DELETE /lines/:id`. Its keyword is never released. Confirm twice. |
 
-Add an `Idempotency-Key` header to `/reply` and `/send` so a retry never texts twice. A `403` on a send names why (`no_consent`, `daily_limit`, `opted_out`, `outside_reply_window`, …): tell the user; don't work around it. Never message people who texted STOP. Never send marketing or promotional texts (discounts, promo codes, sales, offers), even to texters who said YES to scheduled texts: send them only what they asked for. If the user asks for a promotional send, explain that Text My App doesn't allow it.
+Add an `Idempotency-Key` header to `/reply` and `/send` so a retry never texts twice. A `403` on a send names why (`no_consent`, `daily_limit`, `opted_out`, `outside_reply_window`, …): tell the user; don't work around it. Never message people who texted STOP. Never send marketing or promotional texts (discounts, promo codes, sales, offers), even to texters who said YES to scheduled texts: send them only what they asked for. If the user asks for a promotional send, explain that textmyapp.dev doesn't allow it.
 
 To create a new line, use the `connect-agent` skill.
