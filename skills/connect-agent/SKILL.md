@@ -9,7 +9,7 @@ textmyapp.dev gives a line (a phone number, or a keyword on a shared number) to 
 
 Your job: build that endpoint, deploy it, connect it, run the live test until it passes, and tell the user in plain English what happened. Do every step yourself where you can. Don't send the user to read docs.
 
-API base: `https://textmyapp.dev/v1`. Full request and response details are in `${CLAUDE_SKILL_DIR}/references/contract.md`; read it before you write the endpoint.
+API base: `https://www.textmyapp.dev/v1`. Always include `www.`: `textmyapp.dev` and the former domains can redirect, and a redirect to another host can drop the `Authorization` header or stop a POST. If the project already calls the API without it, change those calls to `https://www.textmyapp.dev/v1`. Full request and response details are in `${CLAUDE_SKILL_DIR}/references/contract.md`; read it before you write the endpoint.
 
 ## 1. Find out how to connect
 
@@ -27,7 +27,7 @@ Treat a setup key as a secret too: never put it in code, a file you commit, or a
 With a setup key:
 
 ```bash
-curl -s https://textmyapp.dev/v1/setup -H "Authorization: Bearer $SETUP_KEY"
+curl -s https://www.textmyapp.dev/v1/setup -H "Authorization: Bearer $SETUP_KEY"
 ```
 
 This returns the line (name, keyword, number), what textmyapp.dev sends, how to answer, the message rules, and the line's `webhook_secret`. Store the secret as a server-side secret of the deployment (for example `ARROW_WEBHOOK_SECRET`). Never print it back to the user or commit it.
@@ -53,7 +53,7 @@ Deploy to the user's hosting account and get the real deployed URL. Never invent
 With a setup key:
 
 ```bash
-curl -s -X POST https://textmyapp.dev/v1/setup \
+curl -s -X POST https://www.textmyapp.dev/v1/setup \
   -H "Authorization: Bearer $SETUP_KEY" -H "Content-Type: application/json" \
   -d '{"url": "https://<the real deployed URL>"}'
 ```
@@ -61,11 +61,11 @@ curl -s -X POST https://textmyapp.dev/v1/setup \
 With an account key, create the line, then test it:
 
 ```bash
-curl -s -X POST https://textmyapp.dev/v1/lines \
+curl -s -X POST https://www.textmyapp.dev/v1/lines \
   -H "Authorization: Bearer $TEXTYOURAGENT_API_KEY" -H "Content-Type: application/json" \
   -d '{"name": "<Name>", "keyword": "<KEYWORD>", "webhook_url": "https://<the real deployed URL>"}'
 
-curl -s -X POST https://textmyapp.dev/v1/lines/<line id>/test \
+curl -s -X POST https://www.textmyapp.dev/v1/lines/<line id>/test \
   -H "Authorization: Bearer $TEXTYOURAGENT_API_KEY" -H "Content-Type: application/json" -d '{}'
 ```
 

@@ -13,12 +13,12 @@ The tools can't send texts, delete lines, read stats or logs, or change texter m
 
 ## The REST API and its key
 
-The API is at `https://textmyapp.dev/v1`.
+The API is at `https://www.textmyapp.dev/v1`. Always include `www.`: `textmyapp.dev` and the former domains can redirect, and a redirect to another host can drop the `Authorization` header or stop a POST. If the project already calls the API without it, change those calls to `https://www.textmyapp.dev/v1`.
 
 Use `$TEXTYOURAGENT_API_KEY` from the user's shell. If it's not set, ask the user to create a key under **Account → API keys** at https://textmyapp.dev/account and run `export TEXTYOURAGENT_API_KEY=…` themselves. Never ask them to paste it into the chat, and never print it, echo it or write it to a file.
 
 ```bash
-SA=https://textmyapp.dev/v1
+SA=https://www.textmyapp.dev/v1
 curl -s "$SA/lines" -H "Authorization: Bearer $TEXTYOURAGENT_API_KEY"
 ```
 
